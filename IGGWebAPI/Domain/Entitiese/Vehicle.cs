@@ -2,9 +2,17 @@
 {
     public class Vehicle
     {
-        public int Id { get; set; }
-        public string PlateNumber { get; set; }
-        public string Model { get; set; }
+        public int ID { get; set; }
+        public int CustomerID { get; set; }
+        public string VehicleNumber { get; set; } = string.Empty;
+        public string VehicleName { get; set; } = string.Empty;
+        public string PlateNumber { get; set; } = string.Empty;
+        public string Model { get; set; } = string.Empty;
+        public string IMEI { get; set; } = string.Empty;
+        public int? GPSDeviceId { get; set; }
+        public bool IsActive { get; set; }
+        public DateTime CreatedAt { get; set; }
+       
     }
 
 }

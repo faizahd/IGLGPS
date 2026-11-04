@@ -1,0 +1,68 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Text;
+using ModelContextProtocol.Client;
+using ModelContextProtocol.Protocol;
+
+namespace Application.Services
+{
+
+  
+    public class McpConnectionTest
+    {
+        private readonly Microsoft.Extensions.Configuration.IConfiguration _configuration;
+
+        public McpConnectionTest(Microsoft.Extensions.Configuration.IConfiguration configuration)
+        {
+            _configuration = configuration;
+        }
+
+        public async Task TestConnectionAsync(
+            CancellationToken cancellationToken = default)
+        {
+            var mcpUrl = _configuration["OpenAI:McpServerUrl"];
+
+            if (string.IsNullOrWhiteSpace(mcpUrl))
+            {
+                throw new InvalidOperationException(
+                    "OpenAI:McpServerUrl is missing.");
+            }
+
+            var transport = new HttpClientTransport(
+                new HttpClientTransportOptions
+                {
+                    Endpoint = new Uri(mcpUrl),
+                    TransportMode = HttpTransportMode.StreamableHttp
+                });
+
+            await using var client =
+                await McpClient.CreateAsync(transport);
+
+            var tools = await client.ListToolsAsync(
+                cancellationToken: cancellationToken);
+
+            foreach (var tool in tools)
+            {
+                Console.WriteLine(
+                    $"MCP tool: {tool.Name} - {tool.Description}");
+            }
+
+            var result = await client.CallToolAsync(
+                "greet",
+                new Dictionary<string, object?>
+                {
+                    ["name"] = "Faiz"
+                },
+                cancellationToken: cancellationToken);
+
+            foreach (var item in result.Content)
+            {
+                if (item is TextContentBlock text)
+                {
+                    Console.WriteLine(text.Text);
+                }
+            }
+        }
+    }
+
+}
