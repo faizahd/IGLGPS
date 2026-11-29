@@ -5,12 +5,9 @@ namespace IGGWebAPI.Application.Interfaces;
 
 public interface IAuthService
 {
-    Task<LoginResponse?> LoginAsync(
-        LoginRequest request,
+    Task<LoginResponse?> LoginAsync(LoginRequest request,
         CancellationToken cancellationToken);
-    Task<bool> RegisterAsync(
-        RegisterUser request,
-        CancellationToken cancellationToken = default);
+    Task<bool> RegisterAsync(RegisterUser request,CancellationToken cancellationToken = default);
     
    
 }

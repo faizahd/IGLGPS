@@ -1,5 +1,7 @@
-﻿using IGGWebAPI.Application.DTOs;
+﻿using Domain.Entitiese;
+using IGGWebAPI.Application.DTOs;
 using IGGWebAPI.Application.Services;
+using IGGWebAPI.Domain.Entities;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Data.SqlClient;
@@ -20,11 +22,20 @@ public class VehiclesController : ControllerBase
     }
 
     [HttpGet]
-    public async Task<IActionResult> GetAll(int CustomerID,
-        CancellationToken cancellationToken)
+    public async Task<IActionResult> GetVehicles(
+    [FromQuery] int customerId,
+    CancellationToken cancellationToken)
     {
-        var vehicles = await _service.GetAllAsync(CustomerID,cancellationToken);
-        return Ok(vehicles);
+        var vehicles = await _service.GetAllAsync(
+            customerId, cancellationToken);
+
+        return Ok(new ApiResponse
+        {
+            StatusCode = 200,
+            Success = true,
+            Message = "Vehicles retrieved successfully",
+            Data = vehicles
+        });
     }
 
     [HttpGet("{id:int}")]
@@ -130,4 +141,5 @@ public class VehiclesController : ControllerBase
         return NoContent();
     }
 
+   
 }

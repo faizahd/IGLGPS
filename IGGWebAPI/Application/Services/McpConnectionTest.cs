@@ -37,30 +37,41 @@ namespace Application.Services
 
             await using var client =
                 await McpClient.CreateAsync(transport);
-
-            var tools = await client.ListToolsAsync(
-                cancellationToken: cancellationToken);
-
-            foreach (var tool in tools)
+            try
             {
-                Console.WriteLine(
-                    $"MCP tool: {tool.Name} - {tool.Description}");
-            }
+                // Step 1: Discover registered MCP tools
+                var tools = await client.ListToolsAsync(
+                    cancellationToken: cancellationToken);
 
-            var result = await client.CallToolAsync(
-                "greet",
-                new Dictionary<string, object?>
+                foreach (var tool in tools)
                 {
-                    ["name"] = "Faiz"
-                },
-                cancellationToken: cancellationToken);
-
-            foreach (var item in result.Content)
-            {
-                if (item is TextContentBlock text)
-                {
-                    Console.WriteLine(text.Text);
+                    Console.WriteLine(
+                        $"MCP tool: {tool.Name} - {tool.Description}");
                 }
+
+                // Step 2: Execute VehicleTools.GetVehicleStatus
+                var result = await client.CallToolAsync(
+                    "get_vehicle_status",
+                    new Dictionary<string, object?>
+                    {
+                        ["customerId"] = 10
+                    },
+                    cancellationToken: cancellationToken);
+
+                // Step 3: Display result
+                Console.WriteLine("MCP Tool Result:");
+
+                foreach (var content in result.Content)
+                {
+                    if (content is ModelContextProtocol.Protocol.TextContentBlock text)
+                    {
+                        Console.WriteLine(text.Text);
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"MCP Error: {ex}");
             }
         }
     }

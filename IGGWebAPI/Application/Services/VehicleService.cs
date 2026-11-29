@@ -28,14 +28,11 @@ public class VehicleService
         int id,
         CancellationToken cancellationToken = default)
     {
-        var vehicle = await _repository.GetByIdAsync(
-            id, cancellationToken);
+        var vehicle = await _repository.GetByIdAsync(id, cancellationToken);
 
         return vehicle is null ? null : MapToDto(vehicle);
     }
-
-
-
+   
     public async Task<ServiceResult<VehicleDto>> CreateAsync(
         VehicleDto dto,
         CancellationToken cancellationToken = default)
@@ -128,9 +125,6 @@ public class VehicleService
             Data = createdVehicle
         };
     }
-
-
-
     public async Task<bool> UpdateAsync(
         int id,
         VehicleDto dto,

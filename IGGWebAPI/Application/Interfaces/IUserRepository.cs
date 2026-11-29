@@ -10,8 +10,5 @@ public interface IUserRepository
     Task<IEnumerable<AppUser>> GetByLoginIdentifierAsync(
         string identifier,
         CancellationToken cancellationToken = default);
-    Task<AppUser?> GetByUsernameOrEmailAsync(
-    string username,
-    string email,
-    CancellationToken cancellationToken = default);
+    Task<AppUser?> GetByUsernameOrEmailAsync(string username,string email,CancellationToken cancellationToken = default);
 }

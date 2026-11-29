@@ -1,4 +1,5 @@
-﻿using Azure.Core;
+﻿using Application.DTOs;
+using Azure.Core;
 using IGGWebAPI.Application.DTOs;
 using IGGWebAPI.Application.Interfaces;
 using Microsoft.AspNetCore.Authorization;

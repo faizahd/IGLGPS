@@ -1,12 +1,12 @@
-﻿using System.ComponentModel.DataAnnotations;
+﻿using System;
+using System.Collections.Generic;
+using System.Text;
 
-namespace IGGWebAPI.Application.DTOs;
-
-public class LoginRequest
+namespace Application.DTOs
 {
-    [Required]
-    public string Identifier { get; set; } = string.Empty;
-
-    [Required]
-    public string Password { get; set; } = string.Empty;
+    public class LoginRequest
+    {
+        public string Password { get; set; }
+        public string Identifier { get; set; }
+    }
 }

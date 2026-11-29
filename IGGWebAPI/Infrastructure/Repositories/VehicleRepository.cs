@@ -20,7 +20,7 @@ public class VehicleRepository : IVehicleRepository
         CancellationToken cancellationToken = default)
     {
         const string sql = """
-            SELECT CustomerID,VehicleId as ID, VehicleNumber, VehicleName,PlateNumber,Model, GPSDeviceId, IsActive, CreatedAt
+            SELECT CustomerID,VehicleId as ID, VehicleNumber,IMEI,VehicleName,PlateNumber,Model, GPSDeviceId, IsActive, CreatedAt
             FROM dbo.Vehicles where CustomerID=@CustomerID
             ORDER BY VehicleId DESC;
             """;
@@ -31,7 +31,7 @@ public class VehicleRepository : IVehicleRepository
             new CommandDefinition(
                 sql, new { CustomerID = CustomerID }, cancellationToken: cancellationToken));
     }
-
+    
     public async Task<Vehicle?> GetByIdAsync(
         int id,
         CancellationToken cancellationToken = default)
@@ -50,6 +50,7 @@ public class VehicleRepository : IVehicleRepository
                 sql, new { Id = id },
                 cancellationToken: cancellationToken));
     }
+   
     public async Task<Vehicle?> GetByIMEIAsync(string IMEI,
         CancellationToken cancellationToken = default)
     {

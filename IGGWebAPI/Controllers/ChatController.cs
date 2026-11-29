@@ -1,6 +1,5 @@
-﻿using Application.DTOs;
+﻿
 using Application.Interfaces;
-using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 
 namespace IGGWebAPI.Controllers
@@ -29,8 +28,7 @@ namespace IGGWebAPI.Controllers
                 });
             }
 
-            var answer = await _chatService.AskAsync(
-                request, cancellationToken);
+            var answer = await _chatService.AskAsync(request, cancellationToken);
 
             return Ok(new
             {
